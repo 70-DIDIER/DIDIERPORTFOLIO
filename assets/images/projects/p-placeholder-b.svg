@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#0d47a1"/>
+  <rect x="60" y="50" width="200" height="400" rx="8" fill="#1565C0"/>
+  <rect x="80" y="70" width="160" height="28" rx="4" fill="#1976D2"/>
+  <rect x="80" y="110" width="160" height="12" rx="6" fill="rgba(255,255,255,0.15)"/>
+  <rect x="80" y="132" width="120" height="12" rx="6" fill="rgba(255,255,255,0.10)"/>
+  <rect x="80" y="160" width="160" height="40" rx="4" fill="rgba(255,255,255,0.08)"/>
+  <rect x="80" y="210" width="160" height="40" rx="4" fill="rgba(255,255,255,0.08)"/>
+  <rect x="80" y="260" width="160" height="40" rx="4" fill="rgba(255,255,255,0.08)"/>
+  <rect x="80" y="340" width="160" height="36" rx="18" fill="#42A5F5"/>
+  <rect x="280" y="50" width="480" height="400" rx="8" fill="#1565C0"/>
+  <rect x="300" y="70" width="440" height="36" rx="4" fill="#1976D2"/>
+  <rect x="300" y="120" width="200" height="12" rx="6" fill="rgba(255,255,255,0.15)"/>
+  <rect x="300" y="144" width="440" height="260" rx="6" fill="rgba(255,255,255,0.07)"/>
+  <text x="400" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="rgba(255,255,255,0.4)">Screenshot 2 — Placeholder</text>
+</svg>

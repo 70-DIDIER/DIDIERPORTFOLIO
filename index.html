@@ -7,11 +7,12 @@
     <!--====== Title ======-->
     <title>Didier - Développeur Full-Stack & IA</title>
 
-    <meta name="description" content="Portfolio de Koffi Guinwogbegno Didier - Développeur Full-Stack, Mobile et Expert IA basé à Lomé, Togo">
+    <meta name="description"
+        content="Portfolio de Koffi Guinwogbegno Didier - Développeur Full-Stack, Mobile et Expert IA basé à Lomé, Togo">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!--====== Favicon Icon ======-->
-    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+    <link rel="shortcut icon" href="assets/images/favicon.svg" type="image/svg+xml">
 
     <!--====== Animate CSS ======-->
     <link rel="stylesheet" href="assets/css/animate.css">
@@ -34,7 +35,7 @@
             --blue: #1565C0;
             --blue-light: #e3eeff;
             --blue-mid: #bbcfee;
-            --blue-hover: rgba(21,101,192,0.15);
+            --blue-hover: rgba(21, 101, 192, 0.15);
         }
 
         /* ====== Tech Stack Badges ====== */
@@ -44,6 +45,7 @@
             gap: 8px;
             margin-top: 15px;
         }
+
         .tech_badge {
             background: var(--blue-light);
             color: var(--blue);
@@ -59,6 +61,7 @@
             position: relative;
             padding-left: 30px;
         }
+
         .timeline::before {
             content: '';
             position: absolute;
@@ -68,10 +71,12 @@
             width: 2px;
             background: var(--blue-mid);
         }
+
         .timeline_item {
             position: relative;
             margin-bottom: 40px;
         }
+
         .timeline_item::before {
             content: '';
             position: absolute;
@@ -84,23 +89,27 @@
             border: 2px solid #fff;
             box-shadow: 0 0 0 3px var(--blue-mid);
         }
+
         .timeline_date {
             font-size: 13px;
             color: var(--blue);
             font-weight: 600;
             margin-bottom: 4px;
         }
+
         .timeline_title {
             font-size: 17px;
             font-weight: 700;
             color: #2c3e50;
             margin-bottom: 2px;
         }
+
         .timeline_company {
             font-size: 14px;
             color: #888;
             margin-bottom: 8px;
         }
+
         .timeline_desc {
             font-size: 14px;
             color: #555;
@@ -115,6 +124,7 @@
             justify-content: center;
             margin-bottom: 35px;
         }
+
         .portfolio_filter button {
             background: transparent;
             border: 1px solid var(--blue);
@@ -125,39 +135,283 @@
             cursor: pointer;
             transition: all 0.3s;
         }
+
         .portfolio_filter button.active,
         .portfolio_filter button:hover {
             background: var(--blue);
             color: #fff;
         }
 
-        /* ====== Portfolio Card ====== */
-        .portfolio_card {
-            background: #fff;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-            transition: transform 0.3s, box-shadow 0.3s;
-            margin-bottom: 30px;
+        /* ====== Lightbox ====== */
+        .portfolio_lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
         }
-        .portfolio_card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 10px 30px var(--blue-hover);
-        }
-        .portfolio_card_img {
-            height: 200px;
-            background: linear-gradient(135deg, #1565C0, #0d47a1);
+
+        .portfolio_lightbox.active {
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .portfolio_card_img i {
-            font-size: 50px;
-            color: rgba(255,255,255,0.85);
+
+        .lightbox_overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            cursor: pointer;
         }
+
+        .lightbox_container {
+            position: relative;
+            z-index: 1;
+            background: #0d1b2e;
+            border-radius: 12px;
+            width: 92vw;
+            max-width: 860px;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox_header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .lightbox_header h4 {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .lightbox_close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .lightbox_close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .lightbox_main {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-height: 0;
+            position: relative;
+            background: #070f1a;
+        }
+
+        .lightbox_image_wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            min-height: 320px;
+            max-height: 52vh;
+        }
+
+        .lightbox_image_wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: opacity 0.25s;
+        }
+
+        .lightbox_nav {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            flex-shrink: 0;
+            margin: 0 10px;
+            z-index: 2;
+        }
+
+        .lightbox_nav:hover {
+            background: var(--blue);
+        }
+
+        .lightbox_nav:disabled {
+            opacity: 0.25;
+            cursor: default;
+        }
+
+        .lightbox_thumbs {
+            display: flex;
+            gap: 8px;
+            padding: 12px 20px;
+            overflow-x: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            justify-content: center;
+        }
+
+        .lightbox_thumb {
+            width: 72px;
+            height: 48px;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            flex-shrink: 0;
+            opacity: 0.55;
+            transition: all 0.2s;
+        }
+
+        .lightbox_thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lightbox_thumb.active {
+            border-color: var(--blue);
+            opacity: 1;
+        }
+
+        .lightbox_thumb:hover {
+            opacity: 0.85;
+        }
+
+        .lightbox_footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .lightbox_counter {
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 13px;
+        }
+
+        .lightbox_btn {
+            background: var(--blue);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .lightbox_btn:hover {
+            background: #0d47a1;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* ====== Portfolio Card ====== */
+        .portfolio_col {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .portfolio_card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .portfolio_card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px var(--blue-hover);
+        }
+
+        .portfolio_card_img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            background: #e3eeff;
+            flex-shrink: 0;
+        }
+
+        .portfolio_card_img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio_card_img:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio_card_img_overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 71, 161, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .portfolio_card_img:hover .portfolio_card_img_overlay {
+            opacity: 1;
+        }
+
+        .portfolio_card_img_overlay i {
+            font-size: 36px;
+            color: #fff;
+            background: rgba(21, 101, 192, 0.8);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .portfolio_card_body {
             padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
+
         .portfolio_card_category {
             font-size: 12px;
             color: var(--blue);
@@ -166,23 +420,37 @@
             letter-spacing: 1px;
             margin-bottom: 6px;
         }
+
         .portfolio_card_title {
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             color: #2c3e50;
             margin-bottom: 8px;
+            min-height: 48px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
+
         .portfolio_card_desc {
             font-size: 13px;
             color: #666;
             line-height: 1.6;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
+
         .portfolio_card_tags {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
             margin-top: 12px;
         }
+
         .portfolio_card_tag {
             background: var(--blue-light);
             color: var(--blue);
@@ -229,7 +497,9 @@
                             <a class="navbar-brand" href="index.html">
                                 <img src="assets/images/logo.svg" alt="Logo">
                             </a>
-                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                            <button class="navbar-toggler" type="button" data-toggle="collapse"
+                                data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                                aria-expanded="false" aria-label="Toggle navigation">
                                 <span class="toggler-icon"></span>
                                 <span class="toggler-icon"></span>
                                 <span class="toggler-icon"></span>
@@ -265,25 +535,36 @@
 
         <div id="home" class="header_hero">
             <ul class="header_social d-none d-lg-block">
-                <li><a href="#"><i class="lni lni-github-original"></i></a></li>
-                <li><a href="#"><i class="lni lni-linkedin-original"></i></a></li>
-                <li><a href="#"><i class="lni lni-twitter-filled"></i></a></li>
-                <li><a href="#"><i class="lni lni-whatsapp"></i></a></li>
+                <li><a href="https://github.com/70-DIDIER" target="_blank" rel="noopener noreferrer"><i
+                            class="lni lni-github-original"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/koffi-didier-guinwogbegno" target="_blank"
+                        rel="noopener noreferrer"><i class="lni lni-linkedin-original"></i></a></li>
+                <li><a href="https://x.com/kofi_Didier" target="_blank" rel="noopener noreferrer"><i
+                            class="lni lni-twitter-filled"></i></a></li>
+                <li><a href="https://wa.me/22896827451" target="_blank" rel="noopener noreferrer"><i
+                            class="lni lni-whatsapp"></i></a></li>
             </ul>
             <div class="container">
                 <div class="row align-items-center justify-content-center justify-content-lg-between">
                     <div class="col-lg-6">
-                        <div class="header_hero_content mt-45">
-                            <h5 class="header_sub_title wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.2s">Bonjour, je suis</h5>
-                            <h2 class="header_title wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.5s">Koffi Guinwogbegno Didier</h2>
-                            <span class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.8s">Développeur Full-Stack · Mobile · IA &amp; Computer Vision</span>
-                            <p class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="1.1s">Basé à Lomé, Togo. Je conçois et déploie des applications web, mobiles et des solutions intelligentes basées sur l'IA pour résoudre des problèmes concrets.</p>
-                            <a href="#contact" class="main-btn wow fadeInUp page-scroll" data-wow-duration="1.3s" data-wow-delay="1.4s">Me Contacter</a>
+                        <div class="header_hero_content mt-45" style="margin-top: 20px;">
+                            <h5 class="header_sub_title wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.2s">
+                                Bonjour, je suis</h5>
+                            <h2 class="header_title wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.5s">Koffi
+                                Guinwogbegno Didier</h2>
+                            <span class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="0.8s">Développeur
+                                Full-Stack · Mobile · IA &amp; Computer Vision</span>
+                            <p class="wow fadeInUp" data-wow-duration="1.3s" data-wow-delay="1.1s">Basé à Lomé, Togo. Je
+                                conçois et déploie des applications web, mobiles et des solutions intelligentes basées
+                                sur l'IA pour résoudre des problèmes concrets.</p>
+                            <a href="#contact" class="main-btn wow fadeInUp page-scroll" data-wow-duration="1.3s"
+                                data-wow-delay="1.4s">Me Contacter</a>
                         </div> <!-- header hero content -->
                     </div>
                     <div class="col-lg-6 col-md-6 col-sm-7">
-                        <div class="header_hero_image mt-50 wow fadeInRightBig" data-wow-duration="1.3s" data-wow-delay="1.8s">
-                            <img src="assets/images/hero-didier.jpg" alt="Koffi Guinwogbegno Didier">
+                        <div class="header_hero_image mt-50 wow fadeInRightBig" data-wow-duration="1.3s"
+                            data-wow-delay="1.8s">
+                            <img src="assets/images/hero.png" alt="Koffi Guinwogbegno Didier">
                         </div> <!-- header hero image -->
                     </div>
                 </div> <!-- row -->
@@ -300,7 +581,7 @@
             <div class="row align-items-center justify-content-center">
                 <div class="col-lg-6 col-md-9 d-none d-lg-block">
                     <div class="about_image mt-50 wow fadeInRightBig" data-wow-duration="1.3s" data-wow-delay="0.5s">
-                        <img src="assets/images/didier.jpeg" alt="About Didier">
+                        <img src="assets/images/about.png" alt="About Didier">
                         <div class="about_shape"></div>
                     </div>
                 </div>
@@ -315,7 +596,10 @@
                                 <li></li>
                             </ul>
                         </div>
-                        <p>Passionné par la technologie, je suis développeur Full-Stack basé à Lomé, Togo. Je maîtrise le développement d'applications web et mobiles, l'automatisation par agents IA et les solutions de Computer Vision. Je livre des projets robustes, scalables et bien documentés, du développement au déploiement en production.</p>
+                        <p>Passionné par la technologie, je suis développeur Full-Stack basé à Lomé, Togo. Je maîtrise
+                            le développement d'applications web et mobiles, l'automatisation par agents IA et les
+                            solutions de Computer Vision. Je livre des projets robustes, scalables et bien documentés,
+                            du développement au déploiement en production.</p>
 
                         <div class="tech_badges">
                             <span class="tech_badge">Laravel</span>
@@ -418,7 +702,8 @@
                         </div>
                         <div class="service_content">
                             <h4 class="service_title"><a href="#">Développement Web</a></h4>
-                            <p>Conception d'applications web complètes avec Laravel, Next.js, Django ou Symfony. API REST, back-office, SaaS, e-commerce — du back-end au front-end.</p>
+                            <p>Conception d'applications web complètes avec Laravel, Next.js, Django ou Symfony. API
+                                REST, back-office, SaaS, e-commerce — du back-end au front-end.</p>
                         </div>
                     </div>
                 </div>
@@ -429,7 +714,8 @@
                         </div>
                         <div class="service_content">
                             <h4 class="service_title"><a href="#">Développement Mobile</a></h4>
-                            <p>Applications iOS &amp; Android cross-platform avec React Native (Expo). Interfaces fluides, intégration API, notifications push et publication sur les stores.</p>
+                            <p>Applications iOS &amp; Android cross-platform avec React Native (Expo). Interfaces
+                                fluides, intégration API, notifications push et publication sur les stores.</p>
                         </div>
                     </div>
                 </div>
@@ -440,7 +726,8 @@
                         </div>
                         <div class="service_content">
                             <h4 class="service_title"><a href="#">Agents IA &amp; Automatisation</a></h4>
-                            <p>Création d'agents intelligents avec OpenClaw pour automatiser des workflows métier, analyser des données et prendre des décisions en temps réel.</p>
+                            <p>Création d'agents intelligents avec OpenClaw pour automatiser des workflows métier,
+                                analyser des données et prendre des décisions en temps réel.</p>
                         </div>
                     </div>
                 </div>
@@ -451,7 +738,8 @@
                         </div>
                         <div class="service_content">
                             <h4 class="service_title"><a href="#">Computer Vision</a></h4>
-                            <p>Solutions de détection, reconnaissance et analyse d'images pour l'industrie, la sécurité ou l'agriculture. Traitement en temps réel et intégration dans vos systèmes.</p>
+                            <p>Solutions de détection, reconnaissance et analyse d'images pour l'industrie, la sécurité
+                                ou l'agriculture. Traitement en temps réel et intégration dans vos systèmes.</p>
                         </div>
                     </div>
                 </div>
@@ -462,7 +750,8 @@
                         </div>
                         <div class="service_content">
                             <h4 class="service_title"><a href="#">DevOps &amp; CI/CD</a></h4>
-                            <p>Mise en place de pipelines CI/CD avec Jenkins et GitLab, containerisation Docker, automatisation des déploiements et monitoring des applications.</p>
+                            <p>Mise en place de pipelines CI/CD avec Jenkins et GitLab, containerisation Docker,
+                                automatisation des déploiements et monitoring des applications.</p>
                         </div>
                     </div>
                 </div>
@@ -473,7 +762,8 @@
                         </div>
                         <div class="service_content">
                             <h4 class="service_title"><a href="#">Déploiement &amp; Serveurs</a></h4>
-                            <p>Déploiement sur hébergements mutualisés ou VPS, configuration et gestion de serveurs Linux, sécurisation, SSL, reverse proxy Nginx/Apache.</p>
+                            <p>Déploiement sur hébergements mutualisés ou VPS, configuration et gestion de serveurs
+                                Linux, sécurisation, SSL, reverse proxy Nginx/Apache.</p>
                         </div>
                     </div>
                 </div>
@@ -500,38 +790,54 @@
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row align-items-stretch">
                 <!-- Projet 1 -->
-                <div class="col-lg-4 col-md-6 wow fadeInUpBig" data-wow-duration="1.3s" data-wow-delay="0.2s">
-                    <div class="portfolio_card">
-                        <div class="portfolio_card_img" style="background: linear-gradient(135deg, #1565C0, #0d47a1);">
-                            <i class="lni lni-mobile"></i>
+                <div class="col-lg-4 col-md-6 portfolio_col wow fadeInUpBig" data-wow-duration="1.3s"
+                    data-wow-delay="0.2s">
+                    <div class="portfolio_card" data-title="Application Mobile - Maison de la République" data-url="#"
+                        data-images='["assets/images/FORPORTF/mrepublique.jpeg","assets/images/FORPORTF/mrepublique4.jpeg","assets/images/FORPORTF/mrepublique3.jpeg"]'>
+                        <div class="portfolio_card_img" onclick="openLightbox(this.closest('.portfolio_card'))">
+                            <img src="assets/images/FORPORTF/mrepublique1.jpeg"
+                                alt="Application Mobile - Maison de la République">
+                            <div class="portfolio_card_img_overlay">
+                                <i class="lni lni-zoom-in"></i>
+                            </div>
                         </div>
                         <div class="portfolio_card_body">
-                            <p class="portfolio_card_category">Mobile · IA</p>
-                            <h4 class="portfolio_card_title">Application Mobile IA</h4>
-                            <p class="portfolio_card_desc">Application React Native intégrant un agent IA pour l'assistance utilisateur et l'automatisation de tâches métier.</p>
+                            <p class="portfolio_card_category">Application Mobile - Maison de la République</p>
+                            <h4 class="portfolio_card_title">Application Mobile - Maison de la République</h4>
+                            <p class="portfolio_card_desc">Application mobile pour un restaurant permettant aux clients
+                                de commander en ligne et se faire livrer depuis leur</p>
                             <div class="portfolio_card_tags">
                                 <span class="portfolio_card_tag">React Native</span>
                                 <span class="portfolio_card_tag">Expo</span>
-                                <span class="portfolio_card_tag">OpenClaw</span>
+                                <span class="portfolio_card_tag">API REST</span>
                             </div>
                         </div>
                     </div>
                 </div>
                 <!-- Projet 2 -->
-                <div class="col-lg-4 col-md-6 wow fadeInUpBig" data-wow-duration="1.3s" data-wow-delay="0.4s">
-                    <div class="portfolio_card">
-                        <div class="portfolio_card_img" style="background: linear-gradient(135deg, #1976D2, #1565C0);">
-                            <i class="lni lni-eye"></i>
+                <div class="col-lg-4 col-md-6 portfolio_col wow fadeInUpBig" data-wow-duration="1.3s"
+                    data-wow-delay="0.4s">
+                    <div class="portfolio_card"
+                        data-title="AeroVisionSecure AI – Système Intelligent de Surveillance et Détection d’Anomalies en Aéroport"
+                        data-url="#"
+                        data-images='["assets/images/FORPORTF/recompense.jpg","assets/images/FORPORTF/aerovision2.png","assets/images/FORPORTF/clubaero2.jpeg"]'>
+                        <div class="portfolio_card_img" onclick="openLightbox(this.closest('.portfolio_card'))">
+                            <img src="assets/images/FORPORTF/aerovision1.png" alt="Système de Détection Visuelle">
+                            <div class="portfolio_card_img_overlay">
+                                <i class="lni lni-zoom-in"></i>
+                            </div>
                         </div>
                         <div class="portfolio_card_body">
                             <p class="portfolio_card_category">Computer Vision</p>
-                            <h4 class="portfolio_card_title">Système de Détection Visuelle</h4>
-                            <p class="portfolio_card_desc">Solution de computer vision pour la détection et classification d'objets en temps réel, déployée sur VPS Linux.</p>
+                            <h4 class="portfolio_card_title">AeroVisionSecure AI – Système Intelligent de Surveillance
+                                et Détection d’Anomalies en Aéroport</h4>
+                            <p class="portfolio_card_desc">AeroSecure AI, un système de vision par ordinateur utilisant
+                                YOLO (You Only Look Once) pour surveiller automatiquement les zones d’un aéroport.</p>
                             <div class="portfolio_card_tags">
                                 <span class="portfolio_card_tag">Python</span>
-                                <span class="portfolio_card_tag">Django</span>
+                                <span class="portfolio_card_tag">YOLO V4</span>
                                 <span class="portfolio_card_tag">Docker</span>
                                 <span class="portfolio_card_tag">Linux</span>
                             </div>
@@ -539,15 +845,21 @@
                     </div>
                 </div>
                 <!-- Projet 3 -->
-                <div class="col-lg-4 col-md-6 wow fadeInUpBig" data-wow-duration="1.3s" data-wow-delay="0.6s">
-                    <div class="portfolio_card">
-                        <div class="portfolio_card_img" style="background: linear-gradient(135deg, #42A5F5, #1565C0);">
-                            <i class="lni lni-layout"></i>
+                <div class="col-lg-4 col-md-6 portfolio_col wow fadeInUpBig" data-wow-duration="1.3s"
+                    data-wow-delay="0.6s">
+                    <div class="portfolio_card" data-title="Plateforme E-learning" data-url="#"
+                        data-images='["assets/images/FORPORTF/french3.png","assets/images/FORPORTF/french4.png","assets/images/FORPORTF/french2.png"]'>
+                        <div class="portfolio_card_img" onclick="openLightbox(this.closest('.portfolio_card'))">
+                            <img src="assets/images/FORPORTF/french1.png" alt="Plateforme E-learning">
+                            <div class="portfolio_card_img_overlay">
+                                <i class="lni lni-zoom-in"></i>
+                            </div>
                         </div>
                         <div class="portfolio_card_body">
-                            <p class="portfolio_card_category">Web · SaaS</p>
-                            <h4 class="portfolio_card_title">Plateforme SaaS Web</h4>
-                            <p class="portfolio_card_desc">Application SaaS complète avec gestion multi-tenants, tableau de bord analytique et intégration paiement.</p>
+                            <p class="portfolio_card_category">FrenchCercle (E-learning)</p>
+                            <h4 class="portfolio_card_title">Plateforme E-learning</h4>
+                            <p class="portfolio_card_desc">Application E-learning Pour apprendre la langue française
+                                basé à Bloomington (USA)</p>
                             <div class="portfolio_card_tags">
                                 <span class="portfolio_card_tag">Laravel</span>
                                 <span class="portfolio_card_tag">Next.js</span>
@@ -557,15 +869,21 @@
                     </div>
                 </div>
                 <!-- Projet 4 -->
-                <div class="col-lg-4 col-md-6 wow fadeInUpBig" data-wow-duration="1.3s" data-wow-delay="0.2s">
-                    <div class="portfolio_card">
-                        <div class="portfolio_card_img" style="background: linear-gradient(135deg, #0d47a1, #1565C0);">
-                            <i class="lni lni-cog"></i>
+                <div class="col-lg-4 col-md-6 portfolio_col wow fadeInUpBig" data-wow-duration="1.3s"
+                    data-wow-delay="0.2s">
+                    <div class="portfolio_card" data-title="Pipeline CI/CD Automatisé" data-url="#"
+                        data-images='["assets/images/FORPORTF/CI/CD1.png","assets/images/FORPORTF/CI/CD2.png","assets/images/FORPORTF/CI/CD1.png"]'>
+                        <div class="portfolio_card_img" onclick="openLightbox(this.closest('.portfolio_card'))">
+                            <img src="assets/images/FORPORTF/CI/CD3.png" alt="Pipeline CI/CD Automatisé">
+                            <div class="portfolio_card_img_overlay">
+                                <i class="lni lni-zoom-in"></i>
+                            </div>
                         </div>
                         <div class="portfolio_card_body">
                             <p class="portfolio_card_category">DevOps · Automatisation</p>
                             <h4 class="portfolio_card_title">Pipeline CI/CD Automatisé</h4>
-                            <p class="portfolio_card_desc">Mise en place d'un pipeline CI/CD complet avec tests automatiques, build Docker et déploiement zero-downtime.</p>
+                            <p class="portfolio_card_desc">Mise en place d'un pipeline CI/CD complet avec tests
+                                automatiques, build Docker et déploiement zero-downtime.</p>
                             <div class="portfolio_card_tags">
                                 <span class="portfolio_card_tag">Jenkins</span>
                                 <span class="portfolio_card_tag">GitLab</span>
@@ -575,37 +893,48 @@
                     </div>
                 </div>
                 <!-- Projet 5 -->
-                <div class="col-lg-4 col-md-6 wow fadeInUpBig" data-wow-duration="1.3s" data-wow-delay="0.4s">
-                    <div class="portfolio_card">
-                        <div class="portfolio_card_img" style="background: linear-gradient(135deg, #1565C0, #42A5F5);">
-                            <i class="lni lni-briefcase"></i>
+                <div class="col-lg-4 col-md-6 portfolio_col wow fadeInUpBig" data-wow-duration="1.3s"
+                    data-wow-delay="0.4s">
+                    <div class="portfolio_card" data-title="Application E-commerce" data-url="#"
+                        data-images='["assets/images/FORPORTF/archipel1.png","assets/images/FORPORTF/archipel2.png","assets/images/FORPORTF/archipel3.png"]'>
+                        <div class="portfolio_card_img" onclick="openLightbox(this.closest('.portfolio_card'))">
+                            <img src="assets/images/FORPORTF/archipel1.png" alt="Application E-commerce">
+                            <div class="portfolio_card_img_overlay">
+                                <i class="lni lni-zoom-in"></i>
+                            </div>
                         </div>
                         <div class="portfolio_card_body">
                             <p class="portfolio_card_category">Web · E-commerce</p>
-                            <h4 class="portfolio_card_title">Application E-commerce</h4>
-                            <p class="portfolio_card_desc">Boutique en ligne complète avec gestion des stocks, commandes, paiements en ligne et tableau de bord vendeur.</p>
+                            <h4 class="portfolio_card_title">Application E-commerce Archipel Duty-Free</h4>
+                            <p class="portfolio_card_desc">Boutique en ligne pour un dutyfree à l'aéroport de lomé</p>
                             <div class="portfolio_card_tags">
-                                <span class="portfolio_card_tag">Symfony</span>
-                                <span class="portfolio_card_tag">MySQL</span>
+                                <span class="portfolio_card_tag">Laravel</span>
                                 <span class="portfolio_card_tag">React</span>
+                                <span class="portfolio_card_tag">MySQL</span>
                             </div>
                         </div>
                     </div>
                 </div>
                 <!-- Projet 6 -->
-                <div class="col-lg-4 col-md-6 wow fadeInUpBig" data-wow-duration="1.3s" data-wow-delay="0.6s">
-                    <div class="portfolio_card">
-                        <div class="portfolio_card_img" style="background: linear-gradient(135deg, #1976D2, #0d47a1);">
-                            <i class="lni lni-graph"></i>
+                <div class="col-lg-4 col-md-6 portfolio_col wow fadeInUpBig" data-wow-duration="1.3s"
+                    data-wow-delay="0.6s">
+                    <div class="portfolio_card" data-title="La plateforme de la communauté oozons" data-url="#"
+                        data-images='["assets/images/FORPORTF/oozons1.png","assets/images/FORPORTF/oozons2.png","assets/images/FORPORTF/oozons3.png"]'>
+                        <div class="portfolio_card_img" onclick="openLightbox(this.closest('.portfolio_card'))">
+                            <img src="assets/images/FORPORTF/oozons1.png" alt="La plateforme de la communauté oozons">
+                            <div class="portfolio_card_img_overlay">
+                                <i class="lni lni-zoom-in"></i>
+                            </div>
                         </div>
                         <div class="portfolio_card_body">
-                            <p class="portfolio_card_category">Agents IA</p>
-                            <h4 class="portfolio_card_title">Agent IA Métier</h4>
-                            <p class="portfolio_card_desc">Agent intelligent capable d'analyser des données, générer des rapports et déclencher des actions automatiques via OpenClaw.</p>
+                            <p class="portfolio_card_category">Plateforme de gestion de communauté</p>
+                            <h4 class="portfolio_card_title">La plateforme de la communauté oozons</h4>
+                            <p class="portfolio_card_desc">Plateforme de gestion de communauté pour faciliter la
+                                communication et l'engagement des utilisateurs.</p>
                             <div class="portfolio_card_tags">
-                                <span class="portfolio_card_tag">OpenClaw</span>
-                                <span class="portfolio_card_tag">Python</span>
-                                <span class="portfolio_card_tag">API REST</span>
+                                <span class="portfolio_card_tag">Symfony</span>
+                                <span class="portfolio_card_tag">Twig</span>
+                                <span class="portfolio_card_tag">Mysql</span>
                             </div>
                         </div>
                     </div>
@@ -635,26 +964,34 @@
             <div class="row">
                 <div class="col-lg-6 wow fadeInLeftBig" data-wow-duration="1.3s" data-wow-delay="0.3s">
                     <h4 style="font-size:18px; font-weight:700; margin-bottom:30px; color:#2c3e50;">
-                        <i class="lni lni-briefcase" style="color:#1565C0; margin-right:8px;"></i>Expérience Professionnelle
+                        <i class="lni lni-briefcase" style="color:#1565C0; margin-right:8px;"></i>Expérience
+                        Professionnelle
                     </h4>
                     <div class="timeline">
                         <div class="timeline_item">
                             <p class="timeline_date">2023 — Présent</p>
                             <h5 class="timeline_title">Développeur Full-Stack &amp; IA Indépendant</h5>
                             <p class="timeline_company">Freelance · Lomé, Togo</p>
-                            <p class="timeline_desc">Développement d'applications web/mobile, automatisation par agents IA (OpenClaw), solutions de computer vision. Déploiement et gestion de serveurs Linux pour des clients locaux et internationaux.</p>
+                            <p class="timeline_desc">Développement d'applications web/mobile, automatisation par agents
+                                IA (OpenClaw), solutions de computer vision. Déploiement et gestion de serveurs Linux
+                                pour des clients locaux et internationaux.</p>
                         </div>
                         <div class="timeline_item">
                             <p class="timeline_date">2021 — 2023</p>
                             <h5 class="timeline_title">Développeur Back-End</h5>
-                            <p class="timeline_company">Entreprise Tech · Lomé, Togo</p>
-                            <p class="timeline_desc">Conception et développement d'APIs REST avec Laravel et Symfony. Mise en place de pipelines CI/CD, gestion de bases de données MySQL/PostgreSQL et déploiement sur VPS.</p>
+                            <p class="timeline_company">MyHospital-Application de Gestion d'Urgences Médicales · Lomé,
+                                Togo</p>
+                            <p class="timeline_desc">Conception et développement d'APIs REST avec Symfony. Mise en place
+                                de pipelines CI/CD, gestion de bases de données MySQL/PostgreSQL et déploiement sur VPS.
+                            </p>
                         </div>
                         <div class="timeline_item">
                             <p class="timeline_date">2020 — 2021</p>
                             <h5 class="timeline_title">Développeur Junior</h5>
                             <p class="timeline_company">Startup · Lomé, Togo</p>
-                            <p class="timeline_desc">Développement d'applications web avec PHP/Laravel. Participation à la mise en place de projets mobiles avec React Native. Première expérience en déploiement hébergement mutualisé.</p>
+                            <p class="timeline_desc">Développement d'applications web avec PHP/Laravel. Participation à
+                                la mise en place de projets mobiles avec React Native. Première expérience en
+                                déploiement hébergement mutualisé.</p>
                         </div>
                     </div>
                 </div>
@@ -664,16 +1001,24 @@
                     </h4>
                     <div class="timeline">
                         <div class="timeline_item">
-                            <p class="timeline_date">2018 — 2022</p>
-                            <h5 class="timeline_title">Licence en Informatique</h5>
-                            <p class="timeline_company">Université de Lomé · Togo</p>
-                            <p class="timeline_desc">Formation en génie logiciel, algorithmique, bases de données et réseaux. Spécialisation en développement d'applications et systèmes distribués.</p>
+                            <p class="timeline_date">2024— 2025</p>
+                            <h5 class="timeline_title">Licence en Intelligence Artificielle</h5>
+                            <p class="timeline_company">IPNET Institute of Technology · Togo</p>
+                            <p class="timeline_desc">Formation en génie logiciel couvrant l’algorithmique, les bases de
+                                données et les réseaux,
+                                avec une spécialisation en développement d'applications, systèmes distribués et
+                                intelligence artificielle.</p>
                         </div>
                         <div class="timeline_item">
                             <p class="timeline_date">Certifications</p>
-                            <h5 class="timeline_title">Certifications Techniques</h5>
-                            <p class="timeline_company">Auto-formation continue</p>
-                            <p class="timeline_desc">Docker &amp; Kubernetes, CI/CD avec Jenkins, Développement mobile React Native (Expo), Intelligence Artificielle appliquée, Administration serveur Linux.</p>
+                            <h5 class="timeline_title">Technicien logiciel & webdesign</h5>
+                            <p class="timeline_company">Formation professionnelle</p>
+                            <p class="timeline_desc">Formation en développement logiciel et webdesign, couvrant la
+                                conception d’applications web et mobiles,
+                                la gestion de bases de données, ainsi que des notions avancées en déploiement,
+                                automatisation (CI/CD),
+                                conteneurisation (Docker) et administration de serveurs Linux.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -697,7 +1042,8 @@
                                     <li></li>
                                     <li></li>
                                 </ul>
-                                <p>Je suis disponible pour des missions freelance, des collaborations ou des opportunités à temps plein. Basé à Lomé, Togo — disponible à distance.</p>
+                                <p>Je suis disponible pour des missions freelance, des collaborations ou des
+                                    opportunités à temps plein. Basé à Lomé, Togo — disponible à distance.</p>
                             </div>
                             <div class="call_to_action_btn">
                                 <a href="mailto:
@@ -720,10 +1066,14 @@
                     <div class="footer_content text-center">
                         <a href="#"><img src="assets/images/logo.svg" alt="Logo"></a>
                         <ul class="footer_social">
-                            <li><a href="#"><i class="lni lni-github-original"></i></a></li>
-                            <li><a href="#"><i class="lni lni-linkedin"></i></a></li>
-                            <li><a href="#"><i class="lni lni-twitter"></i></a></li>
-                            <li><a href="#"><i class="lni lni-whatsapp"></i></a></li>
+                            <li><a href="https://github.com/70-DIDIER" target="_blank" rel="noopener noreferrer"><i
+                                        class="lni lni-github-original"></i></a></li>
+                            <li><a href="https://www.linkedin.com/in/koffi-didier-guinwogbegno" target="_blank"
+                                    rel="noopener noreferrer"><i class="lni lni-linkedin"></i></a></li>
+                            <li><a href="https://x.com/kofi_Didier" target="_blank" rel="noopener noreferrer"><i
+                                        class="lni lni-twitter"></i></a></li>
+                            <li><a href="https://wa.me/22896827451" target="_blank" rel="noopener noreferrer"><i
+                                        class="lni lni-whatsapp"></i></a></li>
                         </ul>
                         <span class="email">koffiguinwo@gmail.com</span>
                         <ul class="footer_menu">
@@ -734,7 +1084,8 @@
                             <li><a href="#work">Experience</a></li>
                             <li><a href="#contact">Contact</a></li>
                         </ul>
-                        <p class="credit pt-45">Koffi Guinwogbegno Didier &mdash; Développeur Full-Stack &amp; IA &mdash; Lomé, Togo</p>
+                        <p class="credit pt-45">Koffi Guinwogbegno Didier &mdash; Développeur Full-Stack &amp; IA
+                            &mdash; Lomé, Togo</p>
                     </div>
                 </div>
             </div>
@@ -742,6 +1093,37 @@
     </footer>
     <!--====== FOOTER PART ENDS ======-->
 
+
+    <!--====== Portfolio Lightbox ======-->
+    <div id="portfolioLightbox" class="portfolio_lightbox" role="dialog" aria-modal="true">
+        <div class="lightbox_overlay" onclick="closeLightbox()"></div>
+        <div class="lightbox_container">
+            <div class="lightbox_header">
+                <h4 id="lightboxTitle"></h4>
+                <button class="lightbox_close" onclick="closeLightbox()" aria-label="Fermer">
+                    <i class="lni lni-close"></i>
+                </button>
+            </div>
+            <div class="lightbox_main">
+                <button class="lightbox_nav" id="lightboxPrev" onclick="lightboxNav(-1)" aria-label="Précédent">
+                    <i class="lni lni-chevron-left"></i>
+                </button>
+                <div class="lightbox_image_wrap">
+                    <img id="lightboxImg" src="" alt="">
+                </div>
+                <button class="lightbox_nav" id="lightboxNext" onclick="lightboxNav(1)" aria-label="Suivant">
+                    <i class="lni lni-chevron-right"></i>
+                </button>
+            </div>
+            <div class="lightbox_thumbs" id="lightboxThumbs"></div>
+            <div class="lightbox_footer">
+                <span class="lightbox_counter" id="lightboxCounter"></span>
+                <a id="lightboxLink" href="#" target="_blank" rel="noopener noreferrer" class="lightbox_btn">
+                    <i class="lni lni-link"></i> Voir le projet
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!--====== Jquery js ======-->
     <script src="assets/js/vendor/jquery-1.12.4.min.js"></script>
@@ -760,6 +1142,79 @@
 
     <!--====== WOW js ======-->
     <script src="assets/js/main.js"></script>
+
+    <!--====== Lightbox Script ======-->
+    <script>
+        var _lb = { images: [], index: 0, url: '#' };
+
+        function openLightbox(card) {
+            _lb.images = JSON.parse(card.dataset.images || '[]');
+            _lb.url = card.dataset.url || '#';
+            _lb.index = 0;
+
+            document.getElementById('lightboxTitle').textContent = card.dataset.title || '';
+            document.getElementById('lightboxLink').href = _lb.url;
+
+            _buildThumbs();
+            _showSlide(0);
+
+            var lb = document.getElementById('portfolioLightbox');
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('portfolioLightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function lightboxNav(dir) {
+            var next = _lb.index + dir;
+            if (next < 0 || next >= _lb.images.length) return;
+            _showSlide(next);
+        }
+
+        function _showSlide(idx) {
+            _lb.index = idx;
+            var img = document.getElementById('lightboxImg');
+            img.style.opacity = '0';
+            img.src = _lb.images[idx];
+            img.onload = function () { img.style.opacity = '1'; };
+            img.onerror = function () { img.style.opacity = '1'; };
+
+            document.getElementById('lightboxCounter').textContent =
+                (idx + 1) + ' / ' + _lb.images.length;
+
+            document.getElementById('lightboxPrev').disabled = (idx === 0);
+            document.getElementById('lightboxNext').disabled = (idx === _lb.images.length - 1);
+
+            document.querySelectorAll('.lightbox_thumb').forEach(function (t, i) {
+                t.classList.toggle('active', i === idx);
+            });
+        }
+
+        function _buildThumbs() {
+            var wrap = document.getElementById('lightboxThumbs');
+            wrap.innerHTML = '';
+            _lb.images.forEach(function (src, i) {
+                var div = document.createElement('div');
+                div.className = 'lightbox_thumb' + (i === 0 ? ' active' : '');
+                div.onclick = function () { _showSlide(i); };
+                var img = document.createElement('img');
+                img.src = src;
+                img.alt = 'Aperçu ' + (i + 1);
+                div.appendChild(img);
+                wrap.appendChild(div);
+            });
+        }
+
+        /* Fermeture avec Échap */
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') lightboxNav(-1);
+            if (e.key === 'ArrowRight') lightboxNav(1);
+        });
+    </script>
 
 </body>
 
